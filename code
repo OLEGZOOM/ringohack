@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>OnlyPayPro — Кабинет трейдера</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0b0e1a;
+            color: #ffffff;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a7c0ff 0%, #4a7cf4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #b0c8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #b0b9d0;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        .btn {
+            background: #2e3b5e;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #4f6294;
+            transition: all 0.2s;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: #4a7cf4;
+            border-color: #7ca0ff;
+            box-shadow: 0 8px 20px -8px #4a7cf4;
+        }
+
+        .btn-primary:hover {
+            background: #5f8aff;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: #131b2f;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            border: 1px solid #2e3b5e;
+        }
+
+        .welcome h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .balance {
+            background: #1f2a44;
+            border-radius: 2rem;
+            padding: 0.8rem 2rem;
+            border: 1px solid #4a7cf4;
+            text-align: center;
+        }
+
+        .balance .label {
+            color: #b0b9d0;
+            font-size: 0.9rem;
+        }
+
+        .balance .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #a7c0ff;
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .order-card {
+            background: #131b2f;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #2e3b5e;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-card:hover {
+            border-color: #4a7cf4;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -10px #4a7cf4;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #2e3b5e;
+            padding-bottom: 1rem;
+        }
+
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #a7c0ff;
+        }
+
+        .order-status {
+            background: #1f2a44;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a7cf4;
+            border: 1px solid #4a7cf4;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .detail-label {
+            color: #b0b9d0;
+            font-weight: 400;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: white;
+        }
+
+        .order-timer {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: #ffd966;
+            background: rgba(0,0,0,0.3);
+            padding: 0.3rem 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .card-number {
+            font-family: 'Fira Code', monospace;
+            letter-spacing: 1px;
+        }
+
+        .server-time {
+            color: #8a9bc0;
+            font-size: 0.9rem;
+            background: rgba(74, 124, 244, 0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #2e3b5e;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2.5rem 0 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .footer {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #2e3b5e;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            border: 1px solid #4f6294;
+            transition: all 0.2s;
+        }
+
+        .telegram-link:hover {
+            background: #3e4f7a;
+            transform: translateY(-2px);
+            border-color: #7ca0ff;
+        }
+
+        .telegram-icon {
+            width: 20px;
+            height: 20px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .small-note {
+            color: #6e7fa0;
+            font-size: 0.9rem;
+        }
+
+        .currency-badge {
+            display: inline-block;
+            background: #1f2a44;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            margin: 0 0.2rem;
+            font-size: 0.8rem;
+            border: 1px solid #4a7cf4;
+        }
+    </style>
+</head>
+<body>
+    <div class="site">
+        <!-- ШАПКА (адаптирована для кабинета) -->
+        <header class="header">
+            <div class="logo">OnlyPayPro</div>
+            <nav class="nav">
+                <a href="#">Мои заявки</a>
+                <a href="#">Настройки</a>
+                <a href="#" class="btn">Выйти</a>
+            </nav>
+        </header>
+
+        <!-- ПРИВЕТСТВИЕ И БАЛАНС (изменён заголовок) -->
+        <div class="dashboard-header">
+            <div class="welcome">
+                <h2>Кабинет Трейдера</h2>
+                <p style="color: #b0b9d0;">Ваши активные заявки на обработку KZT</p>
+            </div>
+            <div class="balance">
+                <div class="label">Доступно средств</div>
+                <div class="value">194 056 KZT</div>
+            </div>
+        </div>
+
+        <!-- КАРТОЧКИ ОРДЕРОВ -->
+        <div class="orders-grid">
+            <!-- Ордер 1: Пополнение, Kaspi Bank, 34056 KZT -->
+            <div class="order-card" data-created-offset="2"> <!-- 2 минуты назад -->
+                <div class="order-header">
+                    <span class="order-id">#1001</span>
+                    <span class="order-status">Активна</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Тип операции:</span>
+                    <span class="detail-value">Пополнение (5%)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Сумма:</span>
+                    <span class="detail-value">34 056 KZT</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Банк:</span>
+                    <span class="detail-value">Kaspi Bank</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Номер карты:</span>
+                    <span class="detail-value card-number">4400 1234 5678 9101</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Направление:</span>
+                    <span class="detail-value">Входящий перевод</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Создан (Амстердам):</span>
+                    <span class="detail-value order-created" id="created1">--:--:--</span>
+                </div>
+                <div class="detail-row" style="border-top: 1px solid #2e3b5e; padding-top: 0.8rem; margin-top: 0.5rem;">
+                    <span class="detail-label">Таймер обработки:</span>
+                    <span class="detail-value order-timer" id="timer1">--:--</span>
+                </div>
+            </div>
+
+            <!-- Ордер 2: Пополнение, Kaspi Bank, 50000 KZT -->
+            <div class="order-card" data-created-offset="5"> <!-- 5 минут назад -->
+                <div class="order-header">
+                    <span class="order-id">#1002</span>
+                    <span class="order-status">Активна</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Тип операции:</span>
+                    <span class="detail-value">Пополнение (5%)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Сумма:</span>
+                    <span class="detail-value">50 000 KZT</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Банк:</span>
+                    <span class="detail-value">Kaspi Bank</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Номер карты:</span>
+                    <span class="detail-value card-number">4400 1234 5678 9102</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Направление:</span>
+                    <span class="detail-value">Входящий перевод</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Создан (Амстердам):</span>
+                    <span class="detail-value order-created" id="created2">--:--:--</span>
+                </div>
+                <div class="detail-row" style="border-top: 1px solid #2e3b5e; padding-top: 0.8rem; margin-top: 0.5rem;">
+                    <span class="detail-label">Таймер обработки:</span>
+                    <span class="detail-value order-timer" id="timer2">--:--</span>
+                </div>
+            </div>
+
+            <!-- Ордер 3: Выплата, Halyk Bank, 110000 KZT -->
+            <div class="order-card" data-created-offset="10"> <!-- 10 минут назад -->
+                <div class="order-header">
+                    <span class="order-id">#1003</span>
+                    <span class="order-status">Активна</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Тип операции:</span>
+                    <span class="detail-value">Выплата (7%)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Сумма:</span>
+                    <span class="detail-value">110 000 KZT</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Банк:</span>
+                    <span class="detail-value">Halyk Bank</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Номер карты:</span>
+                    <span class="detail-value card-number">4400 1234 5678 9103</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Направление:</span>
+                    <span class="detail-value">Исходящий перевод</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Создан (Амстердам):</span>
+                    <span class="detail-value order-created" id="created3">--:--:--</span>
+                </div>
+                <div class="detail-row" style="border-top: 1px solid #2e3b5e; padding-top: 0.8rem; margin-top: 0.5rem;">
+                    <span class="detail-label">Таймер обработки:</span>
+                    <span class="detail-value order-timer" id="timer3">--:--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ФУТЕР с серверным временем и контактом -->
+        <footer class="footer">
+            <div class="server-time">
+                🇳🇱 Амстердам: <span id="amsterdam-time">--:--:--</span>
+            </div>
+            <div class="logo">OnlyPayPro</div>
+            <div>
+                <a href="https://t.me/loveistwo" class="telegram-link" target="_blank" rel="noopener noreferrer">
+                    <img src="https://kassa.bifit.com/wiki/images/a/ab/Telegram_%D0%B8%D0%BA%D0%BE%D0%BD%D0%BA%D0%B0.png" 
+                         alt="Telegram" 
+                         class="telegram-icon">
+                    t.me/loveistwo
+                </a>
+            </div>
+            <div class="small-note">
+                © 2026 OnlyPayPro. Кабинет трейдера
+            </div>
+        </footer>
+    </div>
+
+    <!-- СКРИПТ ВРЕМЕНИ АМСТЕРДАМА И ТАЙМЕРОВ -->
+    <script>
+        (function() {
+            // 1. Часы Амстердама
+            function updateAmsterdamTime() {
+                const element = document.getElementById('amsterdam-time');
+                if (!element) return;
+                const now = new Date();
+                const options = {
+                    timeZone: 'Europe/Amsterdam',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+                element.textContent = new Intl.DateTimeFormat('ru-RU', options).format(now);
+            }
+            updateAmsterdamTime();
+            setInterval(updateAmsterdamTime, 1000);
+
+            // 2. Таймеры ордеров
+            const cards = document.querySelectorAll('.order-card');
+            if (cards.length) {
+                const now = Date.now();
+                // Смещения в минутах для каждого ордера (берём из data-created-offset)
+                const offsets = [];
+                cards.forEach(card => {
+                    const offsetMin = parseInt(card.dataset.createdOffset, 10) || 0;
+                    offsets.push(offsetMin);
+                });
+
+                // Устанавливаем времена создания
+                const createdTimes = offsets.map(offset => now - offset * 60 * 1000);
+
+                // Функция форматирования времени Амстердама
+                function formatAmsterdamTime(timestamp) {
+                    const date = new Date(timestamp);
+                    const options = {
+                        timeZone: 'Europe/Amsterdam',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false
+                    };
+                    return new Intl.DateTimeFormat('ru-RU', options).format(date);
+                }
+
+                // Заполняем created и сохраняем timestamp в dataset карточки
+                cards.forEach((card, idx) => {
+                    const createdSpan = card.querySelector('.order-created');
+                    if (createdSpan) {
+                        createdSpan.textContent = formatAmsterdamTime(createdTimes[idx]);
+                    }
+                    card.dataset.created = createdTimes[idx];
+                });
+
+                // Функция обновления таймеров
+                function updateTimers() {
+                    const now = Date.now();
+                    cards.forEach(card => {
+                        const timerElem = card.querySelector('.order-timer');
+                        if (!timerElem) return;
+                        const created = parseInt(card.dataset.created, 10);
+                        if (isNaN(created)) return;
+
+                        const elapsedSeconds = Math.floor((now - created) / 1000);
+                        const remainingSeconds = 15 * 60 - elapsedSeconds;
+                        if (remainingSeconds <= 0) {
+                            timerElem.textContent = '00:00';
+                        } else {
+                            const mins = Math.floor(remainingSeconds / 60);
+                            const secs = remainingSeconds % 60;
+                            timerElem.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                        }
+                    });
+                }
+
+                updateTimers();
+                setInterval(updateTimers, 1000);
+            }
+        })();
+    </script>
+</body>
+</html>
